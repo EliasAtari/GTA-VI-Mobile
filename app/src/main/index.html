@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#130d24">
+  <title>Grand Theft Auto VI — Mobile Edition (Broma)</title>
+  <style>
+    :root { color-scheme: dark; --pink:#ff4da6; --cyan:#54e7e5; --ink:#130d24; }
+    * { box-sizing: border-box; }
+    body {
+      margin:0; min-height:100vh; color:#fff; font-family:Arial,Helvetica,sans-serif;
+      background: radial-gradient(ellipse at 50% 0%, #63305e 0, #241637 42%, #090812 100%);
+      display:flex; align-items:center; justify-content:center; padding:20px;
+    }
+    .app { width:min(100%,520px); overflow:hidden; border:1px solid #ffffff30; border-radius:22px;
+      background:#100d1bea; box-shadow:0 24px 80px #0009; }
+    .hero { min-height:220px; position:relative; padding:28px 22px 22px; text-align:center;
+      background:linear-gradient(180deg,#f15a9c33,#1b1020cc),
+      radial-gradient(ellipse at 50% 100%,#ff9b69 0,#a83d78 34%,#262044 72%); }
+    .sun { position:absolute; width:145px;height:145px;border-radius:50%; left:calc(50% - 72px);top:28px;
+      background:linear-gradient(#ffdf9b,#ff6b91); opacity:.88; filter:blur(.2px); }
+    .palms { position:absolute; inset:auto 0 0; height:100px; opacity:.55;
+      background:linear-gradient(160deg,transparent 45%,#090812 46% 49%,transparent 50%) 0 0/90px 100px repeat-x; }
+    .brand { position:relative; z-index:1; text-shadow:0 3px 0 #4d1649,0 8px 20px #0009; }
+    .brand small { display:block; letter-spacing:.28em; font-size:11px; font-weight:bold; color:#ffe6f1; }
+    h1 { margin:14px 0 0; font-size:clamp(34px,10vw,54px); line-height:.9; letter-spacing:-.06em; }
+    h1 span { display:block; color:#ffb1d5; font-size:.72em; letter-spacing:.12em; margin-top:8px; }
+    .edition { display:inline-block; margin-top:14px; padding:6px 10px; border:1px solid #ffffff70;
+      border-radius:99px; font-size:10px; letter-spacing:.15em; background:#140d2a88; }
+    main { padding:22px; }
+    .status { display:flex; justify-content:space-between; gap:12px; color:#c9c3d6; font-size:12px; }
+    .status strong { color:var(--cyan); }
+    .progress-wrap { height:12px; margin:13px 0 10px; border-radius:99px; background:#ffffff18; overflow:hidden; }
+    .progress { width:0%; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--pink),var(--cyan));
+      transition:width .35s ease; box-shadow:0 0 18px #ff4da688; }
+    .percent { text-align:right; font-size:12px; color:#fff; font-variant-numeric:tabular-nums; }
+    .message { min-height:54px; margin:20px 0; padding:14px; border-radius:12px; background:#ffffff0b;
+      border:1px solid #ffffff18; color:#eee8f5; font-size:14px; line-height:1.45; }
+    .city { color:var(--cyan); font-weight:bold; }
+    button { width:100%; border:0; border-radius:12px; padding:16px 18px; cursor:pointer;
+      background:linear-gradient(100deg,#ff4da6,#ff8c83); color:#190b20; font-size:14px;
+      font-weight:900; letter-spacing:.08em; box-shadow:0 8px 25px #ff4da633; }
+    button:disabled { opacity:.65; cursor:default; }
+    .fine { text-align:center; color:#91899f; font-size:10px; line-height:1.5; margin:16px 4px 0; }
+    .reveal { display:none; text-align:center; padding:22px 14px 10px; }
+    .reveal h2 { margin:0 0 10px; color:#ff75b7; font-size:clamp(28px,8vw,42px); }
+    .reveal p { color:#e8dfed; line-height:1.5; }
+    .reveal .emoji { font-size:48px; }
+    footer { padding:0 22px 20px; text-align:center; color:#756d83; font-size:10px; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="sun" aria-hidden="true"></div><div class="palms" aria-hidden="true"></div>
+      <div class="brand">
+        <small>UNA EXPERIENCIA DE PARODIA</small>
+        <h1>GRAND<br>THEFT AUTO <span>VI</span></h1>
+        <div class="edition">MOBILE EDITION · FAN PRANK</div>
+      </div>
+    </header>
+    <main>
+      <div class="status"><span id="phase">Preparando instalación</span><strong id="state">LISTO</strong></div>
+      <div class="progress-wrap" role="progressbar" aria-label="Progreso simulado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div class="progress" id="progress"></div></div>
+      <div class="percent" id="percent">0%</div>
+      <div class="message" id="message">Bienvenido. Pulsa el botón para iniciar la instalación de la experiencia ficticia.</div>
+      <button id="start">INICIAR INSTALACIÓN</button>
+      <section class="reveal" id="reveal" aria-live="polite">
+        <div class="emoji">😂</div>
+        <h2>¡JAJAJA, TE LA CREÍSTE!</h2>
+        <p>No se instaló ningún juego. Era una broma.<br>¡Comparte la risa, no el susto!</p>
+        <button id="again">REPETIR BROMA</button>
+      </section>
+      <p class="fine">Simulación visual: no descarga archivos, no solicita permisos y no modifica tu dispositivo.</p>
+    </main>
+    <footer>Proyecto de parodia no oficial. No está afiliado a Rockstar Games ni representa un producto real.</footer>
+  </div>
+  <script>
+    const steps = [
+      { at: 8, phase: "Conectando con Vice City", msg: 'Localizando la ciudad... <span class="city">VICE CITY</span>' },
+      { at: 24, phase: "Cargando ciudad", msg: 'Cargando mapa urbano... <strong>128 MB</strong> preparados.' },
+      { at: 43, phase: "Descargando recursos", msg: "Preparando texturas, vehículos y escenarios..." },
+      { at: 63, phase: "Optimizando gráficos", msg: "Optimizando gráficos al máximo... <strong>ULTRA 4K</strong>" },
+      { at: 82, phase: "Configurando experiencia", msg: "Ajustando iluminación, sonido y controles..." },
+      { at: 96, phase: "Finalizando", msg: "Verificando los últimos archivos de Vice City..." }
+    ];
+    const progress = document.getElementById("progress");
+    const percent = document.getElementById("percent");
+    const phase = document.getElementById("phase");
+    const state = document.getElementById("state");
+    const message = document.getElementById("message");
+    const start = document.getElementById("start");
+    const reveal = document.getElementById("reveal");
+    const bar = document.getElementById("bar");
+    let timer = null;
+
+    function setProgress(value) {
+      progress.style.width = value + "%";
+      percent.textContent = value + "%";
+      bar.setAttribute("aria-valuenow", value);
+      const step = [...steps].reverse().find(item => value >= item.at);
+      if (step) { phase.textContent = step.phase; message.innerHTML = step.msg; }
+    }
+    function reset() {
+      clearInterval(timer);
+      setProgress(0); phase.textContent = "Preparando instalación"; state.textContent = "LISTO";
+      message.textContent = "Bienvenido. Pulsa el botón para iniciar la instalación de la experiencia ficticia.";
+      start.disabled = false; start.style.display = "block"; start.textContent = "INICIAR INSTALACIÓN";
+      reveal.style.display = "none";
+    }
+    start.addEventListener("click", () => {
+      let value = 0;
+      start.disabled = true; start.textContent = "INSTALANDO...";
+      state.textContent = "EN PROCESO";
+      timer = setInterval(() => {
+        value = Math.min(100, value + (value < 65 ? 3 : 2));
+        setProgress(value);
+        if (value === 100) {
+          clearInterval(timer);
+          state.textContent = "COMPLETADO";
+          phase.textContent = "Instalación finalizada";
+          message.textContent = "¡Todo listo! Iniciando sorpresa...";
+          start.style.display = "none";
+          setTimeout(() => { reveal.style.display = "block"; }, 900);
+        }
+      }, 430);
+    });
+    document.getElementById("again").addEventListener("click", reset);
+  </script>
+</body>
+</html>
