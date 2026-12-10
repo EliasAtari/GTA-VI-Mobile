@@ -8,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -19,10 +20,12 @@ jobs:
           java-version: "17"
 
       - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools"
 
-      - name: Instalar componentes Android
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Instalar plataforma y herramientas Android
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Compilar APK de prueba
         uses: gradle/gradle-build-action@v3
